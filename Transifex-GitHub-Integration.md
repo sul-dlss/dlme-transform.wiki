@@ -1,0 +1,1 @@
+DLME uses Transifex for managing translation and review workflows. Information on dlme-transform's Transifex GitHub integration can be found in the [DLME Transifex integration guide](https://docs.google.com/document/d/1MQ-G_fGrye7i2zkqxIBTO5jMuLINxWrgY05gBu08K8M/edit#heading=h.srr8rrc1gfhb).
