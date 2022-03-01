@@ -38,4 +38,5 @@ For local mapping you will need to checkout a new branch in `dlme-transform`; th
   },```
 
 
+
 and paste it where the new collection will go (in alphabetical order according to the `paths` value), then modify the values. `trajects` should be all of the traject config files used on the collection. `paths` should be set to the path of the data in `dlme-metadata`. `extension` will always be `.csv` with data from `dlme-airflow`. Assign the appropriate provider name and county values and use Google translate to assign Arabic values. Save your changes and `dlme-traject` should have the information it needs to connect config files to the appropriate metadata.
