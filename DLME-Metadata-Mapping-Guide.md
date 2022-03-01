@@ -42,3 +42,7 @@ For local mapping you will need to checkout a new branch in `dlme-transform`; th
 
 
 and paste it where the new collection will go (in alphabetical order according to the `paths` value), then modify the values. `trajects` should be all of the traject config files used on the collection. `paths` should be set to the path of the data in `dlme-metadata`. `extension` will always be `.csv` with data from `dlme-airflow`. Assign the appropriate provider name and county values and use Google translate to assign Arabic values. Save your changes and `dlme-traject` should have the information it needs to connect config files to the appropriate metadata.
+
+## Drafting a new traject mapping file
+
+Copy the `dlme-traject/traject_configs/template_config.rb` file and rename your copy `data_provider_collection_config.rb` (only add the collection to the config name when there are multiple collections for the same provider). 
