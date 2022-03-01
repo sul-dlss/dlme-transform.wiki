@@ -14,7 +14,9 @@ You will also need to install [docker](https://docs.docker.com/get-docker/)
 
 There are several ways to add data for a new collection. DLME is in the process of moving most data harvesting to `dlme-airflow` but some edge cases will need to be harvested manually. This guide will assume you are mapping data harvested from `dlme-airflow`. 
 
-For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. You will need to temporarily create a new directory inside of `dlme-metadata` named after the data provider with sub-directories for each collection (separate csv file) you are mapping. Move the data into the appropriate directory. The complete data file from `dlme-airflow` (data.csv) can be used to create a sample data set (sample-data.csv) that you can use for revising your traject mapping config, then delete once the mapping is complete. Finally, open the `dlme-transform/config/metadata_mapping.json` file and add a new collection. Copy one of the json objects e.g. ```{
+For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. You will need to temporarily create a new directory inside of `dlme-metadata` named after the data provider with sub-directories for each collection (separate csv file) you are mapping. Move the data into the appropriate directory. The complete data file from `dlme-airflow` (data.csv) can be used to create a sample data set (sample-data.csv) that you can use for revising your traject mapping config, then delete once the mapping is complete. Finally, open the `dlme-transform/config/metadata_mapping.json` file and add a new collection. Copy one of the json objects e.g. 
+
+```{
     "trajects": [
       "aims_config.rb"
     ],
@@ -34,4 +36,6 @@ For local mapping you will need to checkout a new branch in `dlme-transform`; th
       "inst_id": "aims"
     }
   },```
+
+
 and paste it where the new collection will go (in alphabetical order according to the `paths` value), then modify the values. `trajects` should be all of the traject config files used on the collection. `paths` should be set to the path of the data in `dlme-metadata`. `extension` will always be `.csv` with data from `dlme-airflow`. Assign the appropriate provider name and county values and use Google translate to assign Arabic values. Save your changes and `dlme-traject` should have the information it needs to connect config files to the appropriate metadata.
