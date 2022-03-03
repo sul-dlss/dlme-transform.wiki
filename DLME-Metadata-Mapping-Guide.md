@@ -92,6 +92,8 @@ There are three DLME type fields: `cho_edm_type`, `cho_has_type`, and `cho_type`
 
 ### Translation maps
 
+## Language aware fields
+
 ## Testing and validating traject configs
 
 ## Loading data in the DLME development environment
