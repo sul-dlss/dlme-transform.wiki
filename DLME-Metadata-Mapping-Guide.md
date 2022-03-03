@@ -18,7 +18,7 @@ You can use [these directions](https://docs.github.com/en/authentication/keeping
 - dlme-harvest `git@github.com:sul-dlss/dlme-harvest.git`
 - dlme-airflow `git@github.com:sul-dlss/dlme-airflow.git`
 
-In either case, tt is important that these four repositories are sibling directories.
+In either case, it is important that these four repositories are sibling directories.
 
 ### Install docker
 
