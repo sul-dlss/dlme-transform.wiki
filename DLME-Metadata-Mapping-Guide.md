@@ -75,3 +75,21 @@ Copy the `dlme-traject/traject_configs/template_config.rb` file and rename your 
 * cho_temporal: Minimal effort has been made to normalize spelling, case, and language. No effort has been made to map values to a controlled vocabulary other than that provided in the ‘temporal.yaml’ translation map (which controls spelling, case, and language only; consult this file for examples). When the cho_temporal value is found in the ‘periodo.yaml’ file (a translation map used to fetch PeriodO uris from PeriodO labels) PeriodO labels are stored in the ‘cho_periodo_period’ field. The minimal normalization improves performance of the ‘Time period’ facet which is used to build browse groups/categories. The PeriodO labels are displayed in the record view in the DLME web application to provide context for end users. This field is particularly important for improving discoverability of pre-Islmic objects.
 * cho_title: Since this is a required field, truncated descriptions may be used in cases of records without titles.Highly generic values in the title field should be supplemented with a truncated description, if appropriate, or an identifier.
 * cho_type: This is an unmodified type value harvested from the data contributor.
+
+## High level normalization strategies
+
+When possible DLME tries to normalize incoming data to improve access across collections. The fields that are currently normalized are:
+
+* agg_data_provider_collection
+* cho_edm_type
+* cho_has_type
+* cho_language
+
+Some fields can be quite complex to normalize. Below are some techniques for dealing with these fields:
+
+### Type fields: There are three DLME type fields: `cho_edm_type`, `cho_has_type`, and `cho_type`. Its easiest to map `cho_type` first as this is the raw value from the data contributor. Then map `cho_has_type`, since `cho_edm_type` is derived from `cho_has_type`. Use the `normalize_has_type` macro and the `normalize_edm_type` macro to get values. The `map-check.py` file has a number of functions useful for quality assurance. 
+`python map-check.py report` will allow you to see how many values made it into the each type field.  
+`python map-check.py unique_values` with `cho_edm_type`, `cho_has_type`, or `cho_type` args will allow you to see unique values in the field (there should be an equal number of values in English and Arabic). 
+`python map-check.py type_not_found cho_type` will look in `cho_type` and return any values not found in the translation maps. These values can then be added to the has_type_from_contributor translation map with  `python map-check.py extend_has_types`. The keys will be added with 0 as a placeholder value; the values will need to be updated manually. 
+`python map-check.py check_translation_maps` will make sure all values in the has_type translation maps are fully mapped to cho_edm_type and fully translated into Arabic. `python map-check.py build_controlled_vocabulary` with the `edm_type_ar`, `edm_type_en`, `has_type_ar`, or `has_type_en` flags will fetch all values from the appropriate translation maps and build a controlled vocabulary from those values. This should always be run after making changes to the translation maps and manually inspected for undesirable values. This is a means of avoiding variant spelling and schema drift.
+
