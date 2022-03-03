@@ -1,7 +1,7 @@
 ## Setting up local environment
 
 In order to work on DLME data mapping files locally, you need to set up your environment. Create a local DLME directory in a place that makes sense to you. Inside the DLME directory clone the following repositories:
-- dlme-transform repository `git clone https://github.com/sul-dlss/dlme-transform.git`
+- dlme-transform `git clone https://github.com/sul-dlss/dlme-transform.git`
 - dlme-metadata `git clone https://github.com/sul-dlss/dlme-metadata.git`
 - dlme-harvest `git clone https://github.com/sul-dlss/dlme-harvest.git`
 - dlme-arflow `git clone https://github.com/sul-dlss/dlme-airflow.git`
