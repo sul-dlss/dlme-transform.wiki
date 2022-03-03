@@ -1,14 +1,26 @@
 ## Setting up local environment
 
-In order to work on DLME data mapping files locally, you need to set up your environment. Create a local DLME directory in a place that makes sense to you. Inside the DLME directory clone the following repositories:
+In order to work on DLME data mapping files locally, you need to set up your environment. Create a local DLME directory in a place that makes sense to you. You will also need authentication; you have two options for authentication.
+
+### Token based authentication
+
+You can use [these directions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token) to obtain a personal access token, then inside the DLME directory clone the following repositories:
 - dlme-transform `git clone https://github.com/sul-dlss/dlme-transform.git`
 - dlme-metadata `git clone https://github.com/sul-dlss/dlme-metadata.git`
 - dlme-harvest `git clone https://github.com/sul-dlss/dlme-harvest.git`
-- dlme-arflow `git clone https://github.com/sul-dlss/dlme-airflow.git`
+- dlme-airflow `git clone https://github.com/sul-dlss/dlme-airflow.git`
 
-It is important that these repositories are sibling directories.
+### SSH authentication
 
-You may also consider [connecting to github via ssh](https://docs.github.com/en/authentication/connecting-to-github-with-ssh). 
+[These instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) describe how to authenticate with ssh. Once authenticated, nside the DLME directory clone the following repositories:
+- dlme-transform `git@github.com:sul-dlss/dlme-transform.git`
+- dlme-metadata `git@github.com:sul-dlss/dlme-metadata.git`
+- dlme-harvest `git@github.com:sul-dlss/dlme-harvest.git`
+- dlme-airflow `git@github.com:sul-dlss/dlme-airflow.git`
+
+In either case, tt is important that these four repositories are sibling directories.
+
+### Install docker
 
 You will also need to install [docker](https://docs.docker.com/get-docker/)
 
