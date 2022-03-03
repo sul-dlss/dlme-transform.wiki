@@ -6,7 +6,7 @@ In order to work on DLME data mapping files locally, you need to set up your env
 - dlme-harvest `git clone https://github.com/sul-dlss/dlme-harvest.git`
 - dlme-arflow `git clone https://github.com/sul-dlss/dlme-airflow.git`
 
-It is important that `dlme=transform`, `dlme-harvest`, and `dlme-metadata` are sibling directories.
+It is important that these repositories are sibling directories.
 
 You will also need to install [docker](https://docs.docker.com/get-docker/)
 
