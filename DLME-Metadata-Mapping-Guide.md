@@ -8,6 +8,8 @@ In order to work on DLME data mapping files locally, you need to set up your env
 
 It is important that these repositories are sibling directories.
 
+You may also consider [connecting to github via ssh](https://docs.github.com/en/authentication/connecting-to-github-with-ssh). 
+
 You will also need to install [docker](https://docs.docker.com/get-docker/)
 
 ## Adding data and data configurations for a new collection
