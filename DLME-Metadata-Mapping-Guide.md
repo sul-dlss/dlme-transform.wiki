@@ -94,6 +94,50 @@ There are three DLME type fields: `cho_edm_type`, `cho_has_type`, and `cho_type`
 
 ## Language aware fields
 
-## Testing and validating traject configs
+## Testing, validating, & debugging traject configs
+
+### Getting Data
+
+Sometimes it can be useful to be able to fetch data from a provider on the command line. This can be useful when adding or modifying a catalog entry or traject config. To aid in that the `bin/get` utility will fetch data from a provider/collection and output the collected CSV to stdout or to a file.
+
+First you'll want to enter the poetry virtual environment:
+
+```
+$ poetry shell
+```
+
+and then run `bin/get` with a provider and collection as arguments (optionally you can write to a file with `--output`, or aboart the harvest early with `--limit`):
+
+```
+$ bin/get yale babylonian --limit 20
+```
+
+### Debugging tools
+
+When writing a traject config, you will need to check which fields are available in the source data for mapping. There is a `get_input_fields.py` script to help with this; just invoke the script and pass in the data provider directory name.
+
+```
+python bin/mapping/get_input_fields.py cambridge
+```
+
+There is also a `-c` flag that is used with a column name to return the source files that contain that column. This can be helpful when a data providers has many collections.
+
+```
+python bin/mapping/get_input_fields.py auc -c title
+```
+
+You can use the `-d` flag with the traject config name as an argument to get the difference between the columns in the source data csv files and the columns mapped in your traject config. This is helpful to see which fields you have not yet added to your traject config.
+
+```
+python bin/mapping/get_input_fields.py cambridge -d cambridge
+```
+
+Finally, you can add `-r` flag with no arguments to reverse the difference so that you see fields mapped in your traject config that do not actually exist in the source data. This can be useful for removing cruft from your configs.
+
+```
+python bin/mapping/get_input_fields.py cambridge -d cambridge -r
+```
+
+
 
 ## Loading data in the DLME development environment
