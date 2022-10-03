@@ -114,7 +114,7 @@ $ bin/get yale babylonian --limit 20
 
 ### Debugging tools
 
-When writing a traject config, you will need to check which fields are available in the source data for mapping. There is a `get_input_fields.py` script to help with this; just invoke the script and pass in the data provider directory name.
+When writing a traject config, you will need to check which fields are available in the source data for mapping. There is a `get_input_fields.py` script to help with this; just invoke the script (from the dlme-airflow directory) and pass in the data provider directory name.
 
 ```
 python bin/mapping/get_input_fields.py cambridge
