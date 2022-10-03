@@ -114,6 +114,8 @@ $ bin/get yale babylonian --limit 20
 
 ### Debugging tools
 
+#### Did you get all of the fields from the source data?
+
 When writing a traject config, you will need to check which fields are available in the source data for mapping. There is a `get_input_fields.py` script to help with this; just invoke the script (from the dlme-airflow directory) and pass in the data provider directory name.
 
 ```
@@ -131,6 +133,8 @@ You can use the `-d` flag with the traject config name as an argument to get the
 ```
 python bin/mapping/get_input_fields.py cambridge -d cambridge
 ```
+
+#### Are you trying to map any fields that don't exist in the source data?
 
 Finally, you can add `-r` flag with no arguments to reverse the difference so that you see fields mapped in your traject config that do not actually exist in the source data. This can be useful for removing cruft from your configs.
 
