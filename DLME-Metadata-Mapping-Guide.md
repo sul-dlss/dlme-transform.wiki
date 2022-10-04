@@ -96,9 +96,11 @@ There are three DLME type fields: `cho_edm_type`, `cho_has_type`, and `cho_type`
 
 ### Translation maps
 
+DLME uses translation maps as controlled vocabularies and to normalize partner metadata. Translation maps are stored in `dlme-transform/lib/translation-maps`. File names always capture the flow of data through the map and hint at how they should be used e.g. `has_type_from_fr.yaml` expects French values as input and will return a normalized value that is expected to be used in the DLME `cho_has_type` field, `temporal_ar_from_en.yaml` expects an English temporal value and it will return an Arabic value that should be used in the DLME `cho_temporal` field.
+
 ## Language aware fields
 
-## Testing, validating, & debugging traject configs
+All fields in the DLME data model, except those that expect integer values or urls, need to be assigned a language code. This code is used in the DLME web application to determine which data to display in which view (e.g. if there are `en` titles and `ar-Arab` titles available for a record, the first will be displayed when a user is in the English view, and the second will display in the Arabic view). These values also impact search, as there are language specific tokenization and stemming rules. Applying the wrong language tags during transform will cause the data to display in unexpected ways and will lead to a degradation of search performance.
 
 ### Getting Data
 
@@ -146,6 +148,6 @@ Finally, you can add `-r` flag with no arguments to reverse the difference so th
 python bin/mapping/get_input_fields.py cambridge -d cambridge -r
 ```
 
-
+#### Did you assign the correct language tags to each field?
 
 ## Loading data in the DLME development environment
