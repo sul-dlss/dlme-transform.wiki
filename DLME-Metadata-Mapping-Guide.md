@@ -28,7 +28,11 @@ You will also need to install [docker](https://docs.docker.com/get-docker/)
 
 There are several ways to add data for a new collection. DLME is in the process of moving most data harvesting to `dlme-airflow` but some edge cases will need to be harvested manually. This guide will assume you are mapping data harvested from `dlme-airflow`. 
 
-For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. If you've harvested data from `dlme-airflow`, you will find the data in `dlme-airflow/working/name_of_provider`. If you have harvested data manually, you can move it to `dlme-metadata/name_of_provider`. If the input data is a large csv file, you should create a sample data set (sample-data.csv) that you can use for revising your traject mapping config; it can be deleted once the mapping is complete. This will prevent you from transforming all records every time you need to test your config. 
+For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. If you've harvested data from `dlme-airflow`, you will find the data in `dlme-airflow/working/name_of_provider`. If you have harvested data manually, you can move it to `dlme-metadata/name_of_provider`. 
+
+You will want to write your traject config at the highest level possible, ideally at the provider level, e.g. one config per provider that can be used to map all collections for that provider. There are some cases where this will not be possible, including:
+* conflicting fields: two or more collections have the same column names, but the fields inside are sufficiently different that they cannot be mapped with a common strategy
+* metadata in more than 2 scripts: in some cases a provider may have one collection with metadata in Arabic, another in Hebrew, and another in English. In such cases, you will not be able to assign the correct languages to all fields in a single traject config.
 
 ### Configure a new provider
 
