@@ -151,3 +151,22 @@ python bin/mapping/get_input_fields.py cambridge -d cambridge -r
 #### Did you assign the correct language tags to each field?
 
 ## Loading data in the DLME development environment
+
+The final task in DLME airflow ETL DAGs will load data in the DLME dev environment. You may also want to send data from your local machine for testing. To do so you can run:
+
+```
+docker run --rm -e PUSH_TO_AWS=true \
+                -e S3_BUCKET=dlme-metadata-dev \
+                -e DEV_ROLE_ARN=[DEVELOPERS ROLE ARN] \
+                -e AWS_ACCESS_KEY_ID=[YOUR ACCESS KEY] \
+                -e AWS_SECRET_ACCESS_KEY=[YOUR SECRET ACCESS KEY] \
+                -e AWS_DEFAULT_REGION=us-west-2 \
+                -e SNS_TOPIC_ARN=arn:aws:sns:us-west-2:418214828013:dlme-status \
+                -e SKIP_FETCH_DATA=true \
+                -v $(pwd)/../dlme-transform:/opt/traject \
+                -v $(pwd)/../dlme-metadata:/opt/traject/data \
+                -v $(pwd)/tmp/output:/opt/traject/output \
+                --network="host" \
+                suldlss/dlme-transform:latest \
+                stanford/rumsey-maps/data/rumsey-maps-1.json
+```
