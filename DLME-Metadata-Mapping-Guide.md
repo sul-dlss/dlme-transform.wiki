@@ -34,7 +34,9 @@ You will want to write your traject config at the highest level possible, ideall
 * conflicting fields: two or more collections have the same column names, but the fields inside are sufficiently different that they cannot be mapped with a common strategy
 * metadata in more than 2 scripts: in some cases a provider may have one collection with metadata in Arabic, another in Hebrew, and another in English. In such cases, you will not be able to assign the correct languages to all fields in a single traject config.
 
-### Configure a new provider
+### Configure a new provider in dlme-airflow
+
+### Configure a new provider in dlme-transform
 
 Open the `dlme-transform/config/metadata_mapping.json` file and add a new collection. Copy one of the json objects e.g. 
 
