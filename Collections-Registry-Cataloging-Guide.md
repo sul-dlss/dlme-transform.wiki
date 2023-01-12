@@ -10,5 +10,4 @@ Below are some field specific guidelines and tips that can be used in tandem wit
 * identifier: this field is the DLME collection id field `agg_data_provider_collection_id`. It can be found by selecting the `Data provider` facet and then the selecting the specific data provider of interest. Once selected, you can select the `Collection ID` facet and choose the collection id for the collection you are cataloguing. 
 * isAccessedVia: This is the url to the collection in DLME (when available). To get the url, follow the same process used for `identifier` and select the collection id, then copy and paste the url. 
 
-
-![identifier-etc](https://user-images.githubusercontent.com/37662787/212135280-1399400c-3665-4e5a-ba91-10264c180872.gif)
+![ezgif-id-etc](https://user-images.githubusercontent.com/37662787/212179522-b3f5952e-64d5-4c39-8d9f-5e4f6b6cdbed.gif)
