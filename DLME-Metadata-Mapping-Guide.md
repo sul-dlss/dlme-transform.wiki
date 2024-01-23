@@ -238,7 +238,22 @@ and then run `bin/get` with a provider and collection as arguments (optionally y
 $ bin/get yale babylonian --limit 20
 ```
 
-### Debugging tools
+### Templating, Testing, & Debugging
+
+#### Generate a field template for a new config
+
+```
+python bin/mapping/dlme_mapper.py <taject_config>
+```
+
+This will read the `metadata_mapping.json` file for the source data directory and generate a traject template that includes all of the fields present in the data and the script the metadata is in (e.g. Latin, Arabic). 
+
+#### To test your traject config for coverage
+
+```
+python bin/mapping/coverage_test.py <taject_config>
+```
+This will read the `metadata_mapping.json` file for the source data directory and check that all fields in that directory have been mapped. It will give a report of fields that are missed in the traject config (some fields may be intentionally omitted) and fields that may be in the traject config that are not in the source data.
 
 #### Did you get all of the fields from the source data?
 
