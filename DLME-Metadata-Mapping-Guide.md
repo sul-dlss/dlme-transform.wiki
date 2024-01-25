@@ -76,6 +76,75 @@ sources:
 
 Each collection is nested under `sources` and the specific configurations for that collection are nested within it. `driver` specifies the intake driver you wish to use to map the source data to a pandas dataframe. The `args` will vary slightly across drivers; these variations are listed below, under each driver heading. For all driver types, `metadata.fields.id` must be filled out with the `path`
 
+
+#### csv 
+
+For csv files, the pandas dtype needs to be specified as intake will attempt to guess the pandas dtype when not specified and it may guess incorrectly.
+
+#### iiif_json
+
+The `iiif_json` driver will fetch all contents nested under the `metadata` field of a IIIF manifest. Objects that are not nested under `metadata` must be explicitly listed in the configuration file. Here is an example:
+
+```
+alexandria_bombardment:
+    description: "Alexandria Bombardment of 1882 Photograph Album"
+    driver: iiif_json
+    metadata:
+      data_path: auc/iiif/alexandria_bombardment
+      config: auc_iiif_config_csv
+      fields:
+        context:
+          path: '@context'
+          optional: true
+        description_top:
+          path: 'description'
+          optional: true
+        id:
+          path: '@id'
+          optional: true
+        iiif_format:
+          path: 'sequences..format'
+        profile:
+          path: 'sequences..profile'
+        resource:
+          path: 'sequences..resource.@id'
+        thumbnail:
+          path: 'thumbnail..@id'
+          optional: true 
+```
+
+#### oai_xml
+
+#### xml
+
+The `xml` driver is intended to be a generic driver for parsing any xml file. As such, it cannot safely make assumptions about the data, such as shape or naming conventions. These must be specified in the configuration file. The `record_selector` must be specified in order to identify the xml element denoting a new record. All fields must be listed in the configuration file (with the correct path and namespace) in order to be be mapped. Here is an example:
+
+```
+metadata:
+  version: 1
+sources:
+  aims:
+    description: "American Institute for Maghrib Studies"
+    driver: xml
+    metadata:
+      data_path: aims
+      config: aims_config
+      record_selector:
+        path: "//item"
+        namespace:
+      fields:
+        id:
+          path: ".//guid"
+          namespace:
+          optional: false
+        title:
+          path: ".//title"
+          namespace:
+          optional: true
+    args:
+      collection_url: https://feed.podbean.com/themaghribpodcast/feed.xml
+```
+
 ### 2. Getting data for a new provider
 
 There are several options for getting data for a new provider.
@@ -111,74 +180,6 @@ $ bin/get yale babylonian --format csv
 #### Running `dlme-airflow` locally 
 
 Another option for getting data locally is to make catalog changes on a local branch in `dlme-airflow` and then follow the instructions [here](https://github.com/sul-dlss/dlme-airflow/blob/main/README.md) to run Airflow locally. You can then use the Airflow UI to trigger the DAG and the files will be written to `dlme-airflow/working/data-provider`
-
-### csv 
-
-For csv files, the pandas dtype needs to be specified as intake will attempt to guess the pandas dtype when not specified and it may guess incorrectly.
-
-### iiif_json
-
-The `iiif_json` driver will fetch all contents nested under the `metadata` field of a IIIF manifest. Objects that are not nested under `metadata` must be explicitly listed in the configuration file. Here is an example:
-
-```
-alexandria_bombardment:
-    description: "Alexandria Bombardment of 1882 Photograph Album"
-    driver: iiif_json
-    metadata:
-      data_path: auc/iiif/alexandria_bombardment
-      config: auc_iiif_config_csv
-      fields:
-        context:
-          path: '@context'
-          optional: true
-        description_top:
-          path: 'description'
-          optional: true
-        id:
-          path: '@id'
-          optional: true
-        iiif_format:
-          path: 'sequences..format'
-        profile:
-          path: 'sequences..profile'
-        resource:
-          path: 'sequences..resource.@id'
-        thumbnail:
-          path: 'thumbnail..@id'
-          optional: true 
-```
-
-### oai_xml
-
-### xml
-
-The `xml` driver is intended to be a generic driver for parsing any xml file. As such, it cannot safely make assumptions about the data, such as shape or naming conventions. These must be specified in the configuration file. The `record_selector` must be specified in order to identify the xml element denoting a new record. All fields must be listed in the configuration file (with the correct path and namespace) in order to be be mapped. Here is an example:
-
-```
-metadata:
-  version: 1
-sources:
-  aims:
-    description: "American Institute for Maghrib Studies"
-    driver: xml
-    metadata:
-      data_path: aims
-      config: aims_config
-      record_selector:
-        path: "//item"
-        namespace:
-      fields:
-        id:
-          path: ".//guid"
-          namespace:
-          optional: false
-        title:
-          path: ".//title"
-          namespace:
-          optional: true
-    args:
-      collection_url: https://feed.podbean.com/themaghribpodcast/feed.xml
-```
 
 This guide will assume you are mapping data harvested from [dlme-airflow](https://github.com/sul-dlss/dlme-airflow), which currently supports OAI-PMH, csv files, IIIF, and some generic json and xml collections.
 
