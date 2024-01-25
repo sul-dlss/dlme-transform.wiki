@@ -26,7 +26,7 @@ You will also need to install [docker](https://docs.docker.com/get-docker/)
 
 ## Adding data and data configurations for a new collection
 
-There are several ways to add data for a new collection. DLME is in the process of moving most data harvesting to `dlme-airflow` but some edge cases will need to be harvested manually. This guide will assume you are mapping data harvested from `dlme-airflow`. 
+This guide will assume you are mapping data harvested from [dlme-airflow](https://github.com/sul-dlss/dlme-airflow)
 
 For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. If you've harvested data from `dlme-airflow`, you will find the data in `dlme-airflow/working/name_of_provider`. If you have harvested data manually, you can move it to `dlme-metadata/name_of_provider`. 
 
