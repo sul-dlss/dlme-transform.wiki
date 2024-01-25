@@ -26,9 +26,9 @@ You will also need to install [docker](https://docs.docker.com/get-docker/)
 
 ## Adding data and data configurations for a new collection
 
-This guide will assume you are mapping data harvested from [dlme-airflow](https://github.com/sul-dlss/dlme-airflow)
+This guide will assume you are mapping data harvested from [dlme-airflow](https://github.com/sul-dlss/dlme-airflow), which currently supports OAI-PMH, csv files, IIIF, and some generic json and xml collections.
 
-For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. If you've harvested data from `dlme-airflow`, you will find the data in `dlme-airflow/working/name_of_provider`. If you have harvested data manually, you can move it to `dlme-metadata/name_of_provider`. 
+For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. This guide assumes you have harvested json data via [dlme-airflow](https://github.com/sul-dlss/dlme-airflow) and the data is in `dlme-airflow/working/data-provider`
 
 You will want to write your traject config at the highest level possible, ideally at the provider level, e.g. one config per provider that can be used to map all collections for that provider. There are some cases where this will not be possible, including:
 * conflicting fields: two or more collections have the same column names, but the fields inside are sufficiently different that they cannot be mapped with a common strategy
@@ -84,7 +84,37 @@ sources:
 
 Each collection is nested under `sources` and the specific configurations for that collection are nested within it. `driver` specifies the intake driver you wish to use to map the source data to a pandas dataframe. The `args` will vary slightly across drivers; these variations are listed below, under each driver heading. For all driver types, `metadata.fields.id` must be filled out with the `path`
 
-To do: What does optional mean? Is it always set to optional?
+There are several options for getting data for a provider. 
+
+#### Using `bin/get`
+
+Sometimes it can be useful to be able to fetch data from a provider on the command line. This can be useful when adding or modifying a catalog entry, developing a driver, or when working with the data that is collected. To aid in that the `bin/get` utility will fetch data from a provider/collection and output the collected CSV to stdout or to a file.
+
+First you'll want to enter the poetry virtual environment:
+
+```
+$ poetry shell
+```
+
+and then run `bin/get` with a provider and collection as arguments (optionally you can write to a file with `--output`, or aboart the harvest early with `--limit`):
+
+```
+$ bin/get yale babylonian --limit 20
+```
+
+To harvest a single record for a known identifier:
+
+```
+$ bin/get yale babylonian --id some_known_id
+```
+
+By default `bin/get` will output json format. A csv file may be useful for checking available fields and coverage. To harvest as csv, use `--format`:
+
+```
+$ bin/get yale babylonian --format csv
+```
+
+#### 
 
 ### csv 
 
