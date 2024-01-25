@@ -232,7 +232,7 @@ to_field '#####', extract_json(.title), strip arabic_script_lang_or_default('###
 
 You will need to replace `#####` with the correct values and delete the `languages_detected = [Language.ENGLISH, None, Language.ARABIC]` section.
 
-### Field specific mapping notes
+3. ### Field specific mapping notes
 
 * agg_data_provider_collection: The intent of this field is to assign a name to a set of records that are loaded in the DLME web application. When the set is a proper collection, it likely already has a name assigned by the data provider. When possible the assigned name should be used. In some cases the set will not be a proper collection. For example, it may be all manuscripts harvested from an institution that are in the Arabic language. In such cases, we will need to assign our own name. Choose a name that makes sense e.g. `Arabic Manuscripts`. In both cases, add the name of the provider in parenthesis to the collection name. e.g. `Arabic Manuscripts (Data Provider Name)`. This will prevent multiple collections from different institutions being assigned the same name. Collection names should be title cased.
 * agg_data_provider_collection_id: This is a unique identifier that we assign for the purpose of building a stable url to the collection in DLME. Assign a name that is short but unique. Start with the data provider name and then enough of the collection name to ensure uniqueness. Identifiers should be lower cased and hyphen separated. e.g. `data-provider-collection-name`.
