@@ -188,7 +188,7 @@ You will want to write your traject config at the highest level possible, ideall
 * conflicting fields: two or more collections have the same column names, but the fields inside are sufficiently different that they cannot be mapped with a common strategy
 * metadata in more than 2 scripts: in some cases a provider may have one collection with metadata in Arabic, another in Hebrew, and another in English. In such cases, you will not be able to assign the correct languages to all fields in a single traject config.
 
-1. Configure a new provider in dlme-transform
+### 1. Configure a new provider in dlme-transform
 
 Open the `dlme-transform/config/metadata_mapping.json` file and add a new collection. Copy one of the json objects e.g. 
 
@@ -216,7 +216,7 @@ Open the `dlme-transform/config/metadata_mapping.json` file and add a new collec
 ```
 and paste it where the new collection will go (in alphabetical order according to the `paths` value), then modify the values. The `trajects` array should include all of the traject config files used on the collection (the file name only, with the ending). `paths` should be set to the path of the data in `dlme-metadata`. `extension` will always be `.csv` with data from `dlme-airflow`, otherwise it will be whatever the extension of the input data is. Assign the appropriate provider name and county values and use Google translate to assign Arabic values (these translations will be reviewed by a professional translator later). Save your changes and `dlme-traject` should have the information it needs to connect config files to the appropriate metadata.
 
-2. Drafting a new traject mapping file
+### 2. Drafting a new traject mapping file
 
 There is a mapping helper tool in `dlme-airflow/bin` that can be used to generate a traject config template. From the `dlme-airflow` directory, you can run it with:
 
