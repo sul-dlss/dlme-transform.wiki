@@ -24,16 +24,6 @@ In either case, it is important that these four repositories are sibling directo
 
 You will also need to install [docker](https://docs.docker.com/get-docker/)
 
-## Adding data and data configurations for a new collection
-
-This guide will assume you are mapping data harvested from [dlme-airflow](https://github.com/sul-dlss/dlme-airflow), which currently supports OAI-PMH, csv files, IIIF, and some generic json and xml collections.
-
-For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. This guide assumes you have harvested json data via [dlme-airflow](https://github.com/sul-dlss/dlme-airflow) and the data is in `dlme-airflow/working/data-provider`
-
-You will want to write your traject config at the highest level possible, ideally at the provider level, e.g. one config per provider that can be used to map all collections for that provider. There are some cases where this will not be possible, including:
-* conflicting fields: two or more collections have the same column names, but the fields inside are sufficiently different that they cannot be mapped with a common strategy
-* metadata in more than 2 scripts: in some cases a provider may have one collection with metadata in Arabic, another in Hebrew, and another in English. In such cases, you will not be able to assign the correct languages to all fields in a single traject config.
-
 ### Configure a new provider in dlme-airflow
 
 Airflow is used to manage Extract, Transform, and Load (ETL) automation for DLME. It manages the execution and reporting around sequences of tasks called Directed Acyclic Graphs (DAGs), which are sequences of executable tasks, where there are no loops in the sequence. A diagram of a DLME ETL DAGs for one provider will make this clear:
@@ -84,7 +74,9 @@ sources:
 
 Each collection is nested under `sources` and the specific configurations for that collection are nested within it. `driver` specifies the intake driver you wish to use to map the source data to a pandas dataframe. The `args` will vary slightly across drivers; these variations are listed below, under each driver heading. For all driver types, `metadata.fields.id` must be filled out with the `path`
 
-There are several options for getting data for a provider. 
+### Getting data for a new provider
+
+There are several options for getting data for a new provider.
 
 #### Using `bin/get`
 
@@ -114,7 +106,9 @@ By default `bin/get` will output json format. A csv file may be useful for check
 $ bin/get yale babylonian --format csv
 ```
 
-#### 
+#### Running `dlme-airflow` locally 
+
+Another option for getting data locally is to make catalog changes on a local branch in `dlme-airflow` and then follow the instructions [here](https://github.com/sul-dlss/dlme-airflow/blob/main/README.md) to run Airflow locally. You can then use the Airflow UI to trigger the DAG and the files will be written to `dlme-airflow/working/data-provider`
 
 ### csv 
 
@@ -184,7 +178,17 @@ sources:
       collection_url: https://feed.podbean.com/themaghribpodcast/feed.xml
 ```
 
-### Configure a new provider in dlme-transform
+## Mapping a new data provider
+
+This guide will assume you are mapping data harvested from [dlme-airflow](https://github.com/sul-dlss/dlme-airflow), which currently supports OAI-PMH, csv files, IIIF, and some generic json and xml collections.
+
+For local mapping you will need to checkout a new branch in `dlme-transform`; the name of the provider is a good option for the branch name. This guide assumes you have harvested json data via [dlme-airflow](https://github.com/sul-dlss/dlme-airflow) and the data is in `dlme-airflow/working/data-provider`
+
+You will want to write your traject config at the highest level possible, ideally at the provider level, e.g. one config per provider that can be used to map all collections for that provider. There are some cases where this will not be possible, including:
+* conflicting fields: two or more collections have the same column names, but the fields inside are sufficiently different that they cannot be mapped with a common strategy
+* metadata in more than 2 scripts: in some cases a provider may have one collection with metadata in Arabic, another in Hebrew, and another in English. In such cases, you will not be able to assign the correct languages to all fields in a single traject config.
+
+1. Configure a new provider in dlme-transform
 
 Open the `dlme-transform/config/metadata_mapping.json` file and add a new collection. Copy one of the json objects e.g. 
 
@@ -212,9 +216,21 @@ Open the `dlme-transform/config/metadata_mapping.json` file and add a new collec
 ```
 and paste it where the new collection will go (in alphabetical order according to the `paths` value), then modify the values. The `trajects` array should include all of the traject config files used on the collection (the file name only, with the ending). `paths` should be set to the path of the data in `dlme-metadata`. `extension` will always be `.csv` with data from `dlme-airflow`, otherwise it will be whatever the extension of the input data is. Assign the appropriate provider name and county values and use Google translate to assign Arabic values (these translations will be reviewed by a professional translator later). Save your changes and `dlme-traject` should have the information it needs to connect config files to the appropriate metadata.
 
-## Drafting a new traject mapping file
+2. Drafting a new traject mapping file
 
-Copy the `dlme-traject/traject_configs/template_config.rb` file and rename your copy `data_provider_collection_config.rb` (only add the collection to the config name when there are multiple collections for the same provider). The template contains all of the fields in the [DLME application profile](https://github.com/sul-dlss/dlme/blob/main/docs/application_profile.md). If any new fields are added, the template and the application profile will need to be updated.
+There is a mapping helper tool in `dlme-airflow/bin` that can be used to generate a traject config template. From the `dlme-airflow` directory, you can run it with:
+
+```
+bin/map path-to/dlme-transform/traject_configs/config_name -t
+```
+
+The mapping helper will look for all fields in the source data that is configured in `dlme-transform/config/metadata_mapping.json` and will write those fields to the template. It will also predict the language of the values in those fields. Here is a line from a sample traject config written by the mapping helper:
+
+```
+to_field '#####', extract_json(.title), strip arabic_script_lang_or_default('#####', '#####') languages_detected = [Language.ENGLISH, None, Language.ARABIC]
+```
+
+You will need to replace `#####` with the correct values and delete the `languages_detected = [Language.ENGLISH, None, Language.ARABIC]` section.
 
 ### Field specific mapping notes
 
