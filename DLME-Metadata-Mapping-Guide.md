@@ -264,23 +264,7 @@ The `bin/map` utility will predict the language codes of values in each field, h
 * cho_title: Since this is a required field, truncated descriptions may be used in cases of records without titles.Highly generic values in the title field should be supplemented with a truncated description, if appropriate, or an identifier.
 * cho_type: This is an unmodified type value harvested from the data contributor.
 
-### 7. Get sample data
-
-Sometimes it can be useful to be able to fetch data from a provider on the command line. This can be useful when adding or modifying a catalog entry or traject config. To aid in that the `bin/get` utility will fetch data from a provider/collection and output the collected CSV to stdout or to a file.
-
-First you'll want to enter the poetry virtual environment:
-
-```
-$ poetry shell
-```
-
-and then run `bin/get` with a provider and collection as arguments (optionally you can write to a file with `--output`, or aboart the harvest early with `--limit`):
-
-```
-$ bin/get yale babylonian --limit 20
-```
-
-### Templating, Testing, & Debugging
+### 7. Validating & debugging
 
 #### Generate a field template for a new config
 
