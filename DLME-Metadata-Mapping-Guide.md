@@ -215,7 +215,11 @@ Open the `dlme-transform/config/metadata_mapping.json` file and add a new collec
 ```
 and paste it where the new collection will go (in alphabetical order according to the `paths` value), then modify the values. The `trajects` array should include all of the traject config files used on the collection (the file name only, with the ending). `paths` should be set to the path of the data in `dlme-metadata`. `extension` will always be `.csv` with data from `dlme-airflow`, otherwise it will be whatever the extension of the input data is. Assign the appropriate provider name and county values and use Google translate to assign Arabic values (these translations will be reviewed by a professional translator later). Save your changes and `dlme-traject` should have the information it needs to connect config files to the appropriate metadata.
 
-### 4. Draft a new traject mapping file
+### 4. Add sample data to dlme-transform/spec/fixtures/source_data
+
+Add a sample file including 10 records as fixture data for integration testing. Name it `data_first_10.json`.
+
+### 5. Draft a new traject mapping file
 
 There is a mapping helper tool in `dlme-airflow/bin` that can be used to generate a traject config template. From the `dlme-airflow` directory, you can run it with:
 
@@ -231,7 +235,7 @@ to_field '#####', extract_json(.title), strip arabic_script_lang_or_default('###
 
 You will need to replace `#####` with the correct values and delete the `languages_detected = [Language.ENGLISH, None, Language.ARABIC]` section.
 
-### 5. Normalize data fields
+### 6. Normalize data fields
 
 `agg_data_provider_collection`, `cho_date_range`, `cho_date_range_hijri`, `cho_edm_type`, `cho_has_type` and `cho_language` are normalized data fields.
 
@@ -249,7 +253,7 @@ All fields in the DLME data model, except those that expect integer values or ur
 
 The `bin/map` utility will predict the language codes of values in each field, however, it is not sophisticated enough to notice transliterated text. Something like `Kitāb-i jang-i Rūm va Rūs` will likely be categorized as `Language.ENGLISH`.
 
-### 6. Additional field-specific mapping notes
+### 7. Additional field-specific mapping notes
 
 * agg_data_provider_collection: The intent of this field is to assign a name to a set of records that are loaded in the DLME web application. When the set is a proper collection, it likely already has a name assigned by the data provider. When possible the assigned name should be used. In some cases the set will not be a proper collection. For example, it may be all manuscripts harvested from an institution that are in the Arabic language. In such cases, we will need to assign our own name. Choose a name that makes sense e.g. `Arabic Manuscripts`. In both cases, add the name of the provider in parenthesis to the collection name. e.g. `Arabic Manuscripts (Data Provider Name)`. This will prevent multiple collections from different institutions being assigned the same name. Collection names should be title cased.
 * agg_data_provider_collection_id: This is a unique identifier that we assign for the purpose of building a stable url to the collection in DLME. Assign a name that is short but unique. Start with the data provider name and then enough of the collection name to ensure uniqueness. Identifiers should be lower cased and hyphen separated. e.g. `data-provider-collection-name`.
@@ -262,7 +266,11 @@ The `bin/map` utility will predict the language codes of values in each field, h
 * cho_title: Since this is a required field, truncated descriptions may be used in cases of records without titles.Highly generic values in the title field should be supplemented with a truncated description, if appropriate, or an identifier.
 * cho_type: This is an unmodified type value harvested from the data contributor.
 
-### 7. Validating & debugging
+### 8. Validating & debugging
+
+#### rspec
+
+`bundle exec rspec` to test that all configs pass validation.
 
 #### Generate a field template for a new config
 
