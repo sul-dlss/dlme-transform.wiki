@@ -272,51 +272,6 @@ The `bin/map` utility will predict the language codes of values in each field, h
 
 `bundle exec rspec` to test that all configs pass validation.
 
-#### Generate a field template for a new config
-
-```
-python bin/mapping/dlme_mapper.py <taject_config>
-```
-
-This will read the `metadata_mapping.json` file for the source data directory and generate a traject template that includes all of the fields present in the data and the script the metadata is in (e.g. Latin, Arabic). 
-
-#### To test your traject config for coverage
-
-```
-python bin/mapping/coverage_test.py <taject_config>
-```
-This will read the `metadata_mapping.json` file for the source data directory and check that all fields in that directory have been mapped. It will give a report of fields that are missed in the traject config (some fields may be intentionally omitted) and fields that may be in the traject config that are not in the source data.
-
-#### Did you get all of the fields from the source data?
-
-When writing a traject config, you will need to check which fields are available in the source data for mapping. There is a `get_input_fields.py` script to help with this; just invoke the script (from the dlme-airflow directory) and pass in the data provider directory name.
-
-```
-python bin/mapping/get_input_fields.py cambridge
-```
-
-There is also a `-c` flag that is used with a column name to return the source files that contain that column. This can be helpful when a data providers has many collections.
-
-```
-python bin/mapping/get_input_fields.py auc -c title
-```
-
-You can use the `-d` flag with the traject config name as an argument to get the difference between the columns in the source data csv files and the columns mapped in your traject config. This is helpful to see which fields you have not yet added to your traject config.
-
-```
-python bin/mapping/get_input_fields.py cambridge -d cambridge
-```
-
-#### Are you trying to map any fields that don't exist in the source data?
-
-Finally, you can add `-r` flag with no arguments to reverse the difference so that you see fields mapped in your traject config that do not actually exist in the source data. This can be useful for removing cruft from your configs.
-
-```
-python bin/mapping/get_input_fields.py cambridge -d cambridge -r
-```
-
-#### Did you assign the correct language tags to each field?
-
 ## Loading data in the DLME development environment
 
 The final task in DLME airflow ETL DAGs will load data in the DLME dev environment. You may also want to send data from your local machine for testing. To do so you can run:
