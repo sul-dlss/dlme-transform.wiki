@@ -1,3 +1,0 @@
-DLME uses Transifex for managing translation and review workflows. Information on dlme-transform's Transifex GitHub integration can be found in the [DLME Transifex integration guide](https://docs.google.com/document/d/1MQ-G_fGrye7i2zkqxIBTO5jMuLINxWrgY05gBu08K8M/edit#heading=h.srr8rrc1gfhb).
-
-The files that need translation in this repository are all yaml files where the keys are English text and the values are Arabic translations. The structure of the files seems to cause a bit of confusion in Transifex where it appears that you are translating from Arabic to Arabic but the key is the English text that needs translation; it is visible in the bottom corner of the translation page.
