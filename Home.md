@@ -1,1 +1,1 @@
-Welcome to the dlme-transform wiki!
+All DLME project documentation is consolidated in the [dlme repo wiki](https://github.com/sul-dlss/dlme/wiki).
